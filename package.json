@@ -1,0 +1,102 @@
+{
+  "name": "config-sieve",
+  "displayName": "Config Sieve",
+  "description": "Preview redacted JSON for sharing while keeping the original unchanged. Optional Pro audit reports and presets.",
+  "version": "1.0.0",
+  "publisher": "phuc-apps",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "redact",
+    "config",
+    "privacy"
+  ],
+  "main": "./extension.js",
+  "icon": "assets/icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "contributes": {
+    "commands": [
+      {
+        "command": "configSieve.preview",
+        "title": "Config Sieve: Preview Redacted JSON"
+      },
+      {
+        "command": "configSieve.audit",
+        "title": "Config Sieve Pro: Open Redaction Audit"
+      },
+      {
+        "command": "configSieve.savePreset",
+        "title": "Config Sieve Pro: Save Key Preset"
+      },
+      {
+        "command": "configSieve.usePreset",
+        "title": "Config Sieve Pro: Use Key Preset"
+      },
+      {
+        "command": "configSieve.activatePro",
+        "title": "Config Sieve: Activate Pro License"
+      },
+      {
+        "command": "configSieve.deactivatePro",
+        "title": "Config Sieve: Deactivate Pro License"
+      },
+      {
+        "command": "configSieve.plans",
+        "title": "Config Sieve: View Pro Plans"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "configSieve.preview",
+          "when": "editorLangId == json",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Config Sieve",
+      "properties": {
+        "configSieve.additionalKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "default": [],
+          "description": "Additional JSON property names to redact, matched exactly ignoring case and punctuation. Processed locally."
+        },
+        "configSieve.sortKeys": {
+          "type": "boolean",
+          "default": false,
+          "description": "Sort object keys in the new redacted copy."
+        }
+      }
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "scripts": {
+    "test": "node --test core.test.js"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tanphuccgl/config-sieve.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tanphuccgl/config-sieve/issues"
+  },
+  "homepage": "https://github.com/tanphuccgl/config-sieve#readme"
+}
